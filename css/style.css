@@ -1,0 +1,283 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE CORES E CONFIGURAÇÕES BASE
+   ========================================================================== */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #1a1a1a;
+    --card-bg: #ffffff;
+    --primary-color: #004080;
+    --border-color: #cccccc;
+    --whatsapp-color: #0d6338;
+    --focus-outline: 4px solid #ffbf47;
+    --font-size-base: 18px;
+}
+
+/* Modo de Alto Contraste */
+body.high-contrast {
+    --bg-color: #000000;
+    --text-color: #ffff00;
+    --card-bg: #121212;
+    --primary-color: #00ffff;
+    --border-color: #ffff00;
+    --whatsapp-color: #00ff00;
+    --focus-outline: 4px solid #ffffff;
+}
+
+/* ==========================================================================
+   2. REGRAS GERAIS E TIPOGRAFIA
+   ========================================================================== */
+html {
+    font-size: var(--font-size-base);
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* ==========================================================================
+   3. ACESSIBILIDADE VIA TECLADO E BARRA DE FERRAMENTAS
+   ========================================================================== */
+*:focus-visible {
+    outline: var(--focus-outline) !important;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 10px;
+    background: #000000;
+    color: #ffffff;
+    padding: 12px 18px;
+    z-index: 1001;
+    text-decoration: underline;
+    font-weight: bold;
+    border: 2px solid #ffffff;
+    border-radius: 4px;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+.accessibility-bar {
+    background-color: #000000;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+}
+
+.accessibility-bar button {
+    background: #222222;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 8px 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.accessibility-bar button:hover {
+    background: #444444;
+}
+
+/* ==========================================================================
+   4. CABEÇALHO E ESTRUTURA DO CONTEÚDO
+   ========================================================================== */
+header {
+    background-color: var(--card-bg);
+    border-bottom: 4px solid var(--primary-color);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    color: var(--primary-color);
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+main:focus {
+    outline: none;
+}
+
+section {
+    background-color: var(--card-bg);
+    margin-bottom: 30px;
+    padding: 25px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+}
+
+h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+/* Grid de Cards */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    border: 2px solid var(--primary-color);
+    padding: 18px;
+    border-radius: 6px;
+    background-color: var(--card-bg);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   5. FORMULÁRIO DE AGENDAMENTO (GOOGLE PLANILHAS)
+   ========================================================================== */
+.form-agendamento {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin-top: 15px;
+}
+
+.campo-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-group label {
+    font-weight: bold;
+}
+
+.campo-group input, 
+.campo-group select {
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.btn-enviar {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border: 2px solid var(--primary-color);
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.2s;
+}
+
+.btn-enviar:hover {
+    opacity: 0.9;
+}
+
+body.high-contrast .btn-enviar {
+    background-color: #000000;
+    color: #ffff00;
+    border-color: #ffff00;
+}
+
+/* ==========================================================================
+   6. RODAPÉ E BOTÃO FLUTUANTE DO WHATSAPP
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.creditos-icones {
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+.creditos-icones a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--whatsapp-color);
+    color: #ffffff !important;
+    padding: 14px 22px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 999;
+    border: 3px solid #ffffff;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.03);
+}
+
+.whatsapp-btn svg.whatsapp-icon {
+    width: 24px !important;
+    height: 24px !important;
+    fill: #ffffff !important;
+    display: inline-block !important;
+    flex-shrink: 0;
+}
+
+body.high-contrast .whatsapp-btn {
+    background-color: #000000;
+    color: #00ff00 !important;
+    border-color: #00ff00;
+}
+
+body.high-contrast .whatsapp-btn svg.whatsapp-icon {
+    fill: #00ff00 !important;
+}
